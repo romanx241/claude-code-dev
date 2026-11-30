@@ -8,3 +8,5 @@ __pycache__/
 
 # рабочие деревья Claude Code
 .claude/worktrees/
+
+.workai/
