@@ -1,0 +1,9 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.17, pytest-8.3.4, pluggy-1.7.0
+rootdir: C:\Users\romho\AI Sprint\CASHBACK\claude-code-dev
+plugins: anyio-4.16.0
+collected 16 items                                                             
+
+app\backend\tests\daily_limit_test.py ................                   [100%]
+
+============================= 16 passed in 0.04s ==============================

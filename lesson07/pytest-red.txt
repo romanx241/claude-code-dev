@@ -1,0 +1,72 @@
+Поломка: в app/backend/wallet/daily_limit.py, функция withdraw_allowed — заменено <= на < (строгая граница вместо включительной).
+============================= test session starts =============================
+platform win32 -- Python 3.13.17, pytest-8.3.4, pluggy-1.7.0
+rootdir: C:\Users\romho\AI Sprint\CASHBACK\claude-code-dev
+plugins: anyio-4.16.0
+collected 16 items                                                             
+
+app\backend\tests\daily_limit_test.py ...........F..F.                   [100%]
+
+================================== FAILURES ===================================
+_ test_withdraw_allowed_matches_control_table[2026-09-08-BASIC-amount1-True] __
+
+day = '2026-09-08', tariff = 'BASIC', amount = Decimal('50000.00')
+expected = True
+
+    @pytest.mark.parametrize(
+        ("day", "tariff", "amount", "expected"),
+        [
+            ("2026-09-08", "BASIC", Decimal("0.01"), True),
+            ("2026-09-08", "BASIC", Decimal("50000.00"), True),
+            ("2026-09-08", "BASIC", Decimal("50000.01"), False),
+            ("2026-09-08", "FREE", Decimal("0.01"), False),
+            ("2026-09-10", "FREE", Decimal("30000.00"), True),
+            ("2026-09-10", "FREE", Decimal("30000.01"), False),
+        ],
+    )
+    def test_withdraw_allowed_matches_control_table(day, tariff, amount, expecte
+d):
+        """Граница включительно: сумма, равная остатку, разрешена."""
+>       assert withdraw_allowed(HISTORY, day, tariff, amount) is expected
+E       AssertionError: assert False is True
+E        +  where False = withdraw_allowed([{'amount': Decimal('40000.00'), 'cre
+ated_at': '2026-09-08T00:00:00Z', 'type': 'WITHDRAW'}, {'amount': Decimal('600.0
+0...59:59Z', 'type': 'WITHDRAW'}, {'amount': Decimal('1000.50'), 'created_at': '
+2026-09-09T00:00:00Z', 'type': 'WITHDRAW'}], '2026-09-08', 'BASIC', Decimal('500
+00.00'))
+
+app\backend\tests\daily_limit_test.py:101: AssertionError
+__ test_withdraw_allowed_matches_control_table[2026-09-10-FREE-amount4-True] __
+
+day = '2026-09-10', tariff = 'FREE', amount = Decimal('30000.00')
+expected = True
+
+    @pytest.mark.parametrize(
+        ("day", "tariff", "amount", "expected"),
+        [
+            ("2026-09-08", "BASIC", Decimal("0.01"), True),
+            ("2026-09-08", "BASIC", Decimal("50000.00"), True),
+            ("2026-09-08", "BASIC", Decimal("50000.01"), False),
+            ("2026-09-08", "FREE", Decimal("0.01"), False),
+            ("2026-09-10", "FREE", Decimal("30000.00"), True),
+            ("2026-09-10", "FREE", Decimal("30000.01"), False),
+        ],
+    )
+    def test_withdraw_allowed_matches_control_table(day, tariff, amount, expecte
+d):
+        """Граница включительно: сумма, равная остатку, разрешена."""
+>       assert withdraw_allowed(HISTORY, day, tariff, amount) is expected
+E       AssertionError: assert False is True
+E        +  where False = withdraw_allowed([{'amount': Decimal('40000.00'), 'cre
+ated_at': '2026-09-08T00:00:00Z', 'type': 'WITHDRAW'}, {'amount': Decimal('600.0
+0...59:59Z', 'type': 'WITHDRAW'}, {'amount': Decimal('1000.50'), 'created_at': '
+2026-09-09T00:00:00Z', 'type': 'WITHDRAW'}], '2026-09-10', 'FREE', Decimal('3000
+0.00'))
+
+app\backend\tests\daily_limit_test.py:101: AssertionError
+=========================== short test summary info ===========================
+FAILED app/backend/tests/daily_limit_test.py::test_withdraw_allowed_matches_cont
+rol_table[2026-09-08-BASIC-amount1-True] - AssertionError: assert False is True
+FAILED app/backend/tests/daily_limit_test.py::test_withdraw_allowed_matches_cont
+rol_table[2026-09-10-FREE-amount4-True] - AssertionError: assert False is True
+======================== 2 failed, 14 passed in 0.13s =========================
